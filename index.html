@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 생각 상태</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3f3f3;
+  text-align:center;
+  padding:40px;
+}
+.box{
+  background:#fff;
+  border-radius:18px;
+  padding:30px;
+  max-width:420px;
+  margin:auto;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+h2{
+  font-size:22px;
+}
+.message{
+  font-size:18px;
+  margin:25px 0;
+  line-height:1.6;
+}
+button{
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+}
+button:active{
+  transform:scale(0.97);
+}
+.footer{
+  font-size:12px;
+  color:#888;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🧠 오늘의 생각 상태</h2>
+
+  <div class="message" id="randomText"></div>
+
+  <button onclick="newMessage()">다른 생각 보기</button>
+
+  <div class="footer">
+    사람은 그대로,<br>
+    생각만 잠시 내려놓기
+  </div>
+</div>
+
+<script>
+const messages = [
+  "지금 이 생각은<br>조금 이따 해도 됩니다.",
+  "모든 판단은<br>오늘 안 해도 괜찮아요.",
+  "현타 아닙니다.<br>정비 중입니다.",
+  "머릿속 탭이<br>너무 많이 열려 있습니다.",
+  "오늘은 PASS 눌러도 됩니다.",
+  "쓸데없는 생각이 많다는 건<br>열심히 살고 있다는 뜻입니다.",
+  "지금은 정답보다<br>휴식이 먼저입니다.",
+  "생각은 내려놓고<br>사람은 그대로 두세요.",
+  "TMI 자동 정리 중입니다.",
+  "완벽하지 않아도<br>이미 충분합니다."
+];
+
+function newMessage(){
+  const randomIndex = Math.floor(Math.random() * messages.length);
+  document.getElementById("randomText").innerHTML = messages[randomIndex];
+}
+
+// 처음 열렸을 때 자동 1회 실행
+newMessage();
+</script>
+
+</body>
+</html>
